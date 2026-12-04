@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ikram Yurtdas — Mobile Developer</title>
+<meta name="description" content="Ikram Yurtdas is a mobile developer (Android, iOS, Flutter). Currently at eKare Inc; previously Vestel, Huawei, and Qinshift.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23a63d2a'/><text x='50' y='68' font-size='44' text-anchor='middle' fill='%23faf7f1' font-family='Georgia,serif'>IY</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf7f1;
+  --ink:#1a1815;
+  --ink-soft:#3d3831;
+  --muted:#7a7367;
+  --rule:#d9d2c4;
+  --accent:#a63d2a;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:#e9d9cf;color:var(--ink)}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+@media(max-width:600px){.wrap{padding:0 20px}}
+
+/* Masthead */
+.masthead{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:28px 0 20px;border-bottom:2px solid var(--ink)}
+.wordmark{font-family:var(--serif);font-weight:900;font-size:22px;letter-spacing:-.01em;text-decoration:none}
+.masthead nav{display:flex;gap:26px;flex-wrap:wrap}
+.masthead nav a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.masthead nav a:hover{color:var(--accent)}
+@media(max-width:600px){.masthead{flex-direction:column;gap:10px}}
+
+/* Hero */
+.hero{padding:72px 0 64px}
+.hero .kicker{color:var(--accent);margin-bottom:28px}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(64px,11.5vw,150px);line-height:.94;letter-spacing:-.015em}
+.hero h1 em{font-style:italic;font-weight:400}
+.standfirst{margin-top:36px;max-width:36em;font-size:21px;line-height:1.55;color:var(--ink-soft)}
+.standfirst a{color:var(--ink)}
+.hero-meta{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);display:flex;gap:12px 40px;flex-wrap:wrap}
+.hero-meta a{color:var(--muted);text-decoration:none}
+.hero-meta a:hover{color:var(--accent)}
+
+/* Sections */
+section.block{padding:64px 0 8px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:2px solid var(--ink);padding-top:18px;margin-bottom:44px}
+.sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.5vw,42px);line-height:1.1;letter-spacing:-.01em}
+.sec-head .note{color:var(--muted);white-space:nowrap}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 190px;gap:56px;align-items:start}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr}.about-grid figure{order:-1}}
+.about-grid p{margin-bottom:18px;max-width:38em;color:var(--ink-soft)}
+.about-grid p strong{color:var(--ink);font-weight:600}
+.about-grid figure img{display:block;width:190px;height:auto}
+.about-grid figcaption{margin-top:10px;color:var(--muted)}
+.skills{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);color:var(--ink-soft);max-width:38em}
+.skills .mono{color:var(--accent);display:block;margin-bottom:8px}
+
+/* Experience */
+.job{display:grid;grid-template-columns:190px 1fr;gap:40px;padding:30px 0 34px;border-top:1px solid var(--rule)}
+.job:first-of-type{border-top:none;padding-top:4px}
+@media(max-width:700px){.job{grid-template-columns:1fr;gap:10px}}
+.job-meta{color:var(--muted);line-height:2}
+.job-meta .place{color:var(--ink-soft)}
+.job h3{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.25;margin-bottom:14px}
+.job h3 .at{font-style:italic;font-weight:400;color:var(--muted)}
+.job ul{list-style:none;max-width:42em}
+.job li{position:relative;padding-left:22px;margin-bottom:9px;color:var(--ink-soft)}
+.job li:before{content:'—';position:absolute;left:0;color:var(--accent)}
+.job li strong{color:var(--ink);font-weight:600}
+
+/* Projects */
+.project{display:grid;grid-template-columns:1fr 250px;gap:48px;padding:34px 0 38px;border-top:1px solid var(--rule);align-items:start}
+.project:first-of-type{border-top:none;padding-top:4px}
+.project.wide{grid-template-columns:1fr}
+@media(max-width:700px){.project{grid-template-columns:1fr;gap:18px}}
+.project h3{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.2;margin-bottom:12px}
+.project h3 a{text-decoration:none}
+.project h3 a:hover{color:var(--accent)}
+.project p{color:var(--ink-soft);max-width:40em;margin-bottom:12px}
+.project .tech{color:var(--muted);margin-top:16px}
+.project .tech b{color:var(--accent);font-weight:500}
+.project .plinks{font-size:15px}
+.project figure img{display:block;width:250px;max-width:100%;height:auto}
+.project figcaption{margin-top:10px;color:var(--muted)}
+@media(max-width:700px){.project figure img{width:200px}}
+
+/* Contact */
+.contact-block{padding-bottom:72px}
+.contact-block .big-mail{font-family:var(--serif);font-weight:600;font-size:clamp(26px,4.6vw,44px);line-height:1.2;letter-spacing:-.01em;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.contact-block .big-mail:hover{color:var(--accent)}
+.contact-block p{margin-top:22px;max-width:36em;color:var(--ink-soft)}
+.contact-links{margin-top:30px;display:flex;gap:12px 36px;flex-wrap:wrap}
+.contact-links a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.contact-links a:hover{color:var(--accent)}
+
+/* Footer */
+footer{border-top:2px solid var(--ink);padding:22px 0 40px;display:flex;justify-content:space-between;gap:14px 40px;flex-wrap:wrap;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <a class="wordmark" href="#">Ikram Yurtdas</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+      <a href="assets/ikramYurtdasResume.pdf" target="_blank" rel="noreferrer">Resume</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <p class="kicker mono">Mobile developer — Android · iOS · Flutter</p>
+    <h1>Ikram<br><em>Yurtdas</em></h1>
+    <p class="standfirst">I’m Marki. Since 2018 I’ve been building mobile apps for a living — first for Vestel’s smart-home devices in Izmir, then for Huawei in Istanbul, and now at eKare in Virginia, where I work on an app that measures wounds in 3D. In parallel I run <a href="https://tokvia.store" target="_blank" rel="noreferrer">Tokvia</a>, a small AI API service with real, paying users.</p>
+    <div class="hero-meta mono">
+      <span>Currently — Senior Mobile Developer, eKare Inc</span>
+      <a href="mailto:markiyurtdas@gmail.com">markiyurtdas@gmail.com</a>
+      <a href="https://github.com/markiyurtdas" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/markiyurtdas" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </div>
+
+  <section class="block" id="about">
+    <div class="sec-head">
+      <h2>About</h2>
+      <span class="note mono">Est. 2018</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>Hello — my name is Marki, and I build things that live on mobile. I got into mobile development in 2018, experimenting with apps of my own. What started as curiosity turned into a trade: intuitive, high-performance applications that people use in their daily lives.</p>
+        <p>Since then I’ve worked with start-ups and established companies alike — <a href="https://www.vestel.com.tr/en" target="_blank" rel="noreferrer">Vestel</a>, <a href="https://www.qinshift.com/" target="_blank" rel="noreferrer">Qinshift</a>, and <a href="https://www.huawei.com/" target="_blank" rel="noreferrer">Huawei</a> among them. My main focus these days is helping clients build modern, user-centered mobile apps.</p>
+        <div class="skills">
+          <span class="mono">Working with</span>
+          Java (Android) · Kotlin · Swift (iOS) · Flutter · React Native · TypeScript · IoT integration · AWS · Huawei Mobile Services · Firebase · REST APIs · Git &amp; GitHub
+        </div>
+      </div>
+      <figure>
+        <img src="assets/me.jpg" alt="Portrait of Ikram Yurtdas">
+        <figcaption class="mono">Ikram “Marki” Yurtdas</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="sec-head">
+      <h2>Experience</h2>
+      <span class="note mono">2018 — Present</span>
+    </div>
+
+    <article class="job">
+      <div class="job-meta mono">
+        Jan 2024 — Present<br>
+        <span class="place">Virginia, USA</span>
+      </div>
+      <div>
+        <h3>Senior Mobile Developer <span class="at">at</span> <a href="https://www.ekare.ai/" target="_blank" rel="noreferrer">eKare Inc</a></h3>
+        <ul>
+          <li>Developed and maintained the inSight mobile application for Android, iOS, and React Native, enabling 3D wound measurement, AI-driven image processing, and real-time data sync.</li>
+          <li>Integrated OpenCV for computer vision and TensorFlow Lite for on-device AI inference to improve diagnostic accuracy.</li>
+          <li>Implemented BLE communication protocols for biological chip and IoT device integration, leveraging AWS IoT Core for secure data transmission.</li>
+          <li>Managed CI/CD pipelines with Bamboo, automated testing with Katalon, and handled performance profiling using Android Profiler and Instruments.</li>
+          <li>Provided technical leadership via code reviews, unit testing, and architectural improvements in a healthcare-driven mobile app environment.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="job-meta mono">
+        Mar 2022 — Jan 2024<br>
+        <span class="place">Prague, Czech Republic</span>
+      </div>
+      <div>
+        <h3>Field Engineer <span class="at">at</span> <a href="https://www.qinshift.com/" target="_blank" rel="noreferrer">Qinshift</a></h3>
+        <ul>
+          <li>Built smart home control apps for Vestel devices using Android (Java/Kotlin) and Flutter with <strong>MVVM</strong> architecture.</li>
+          <li>Integrated IoT protocols <strong>(MQTT, WebSocket, BLE)</strong> and configured household IoT devices for real-time connectivity and automation.</li>
+          <li>Worked with <strong>ESP32</strong> and <strong>STM32</strong> microcontrollers and secured mobile-to-IoT communication using <strong>AES-256</strong> and <strong>JWT</strong>.</li>
+          <li>Used AWS IoT Core, DynamoDB, and MongoDB for scalable data handling with event-driven architecture.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="job-meta mono">
+        Jun 2020 — Mar 2022<br>
+        <span class="place">Istanbul, Turkey</span>
+      </div>
+      <div>
+        <h3>Software Developer <span class="at">at</span> <a href="https://www.huawei.com/" target="_blank" rel="noreferrer">Huawei</a></h3>
+        <ul>
+          <li>Developed Android open-source plugins integrating HMS tools such as <strong>ML Kit</strong>, <strong>Map Kit</strong>, <strong>Location Kit</strong>, and <strong>AR Kit</strong>.</li>
+          <li>Contributed to a native SDK for smart car systems, ensuring compatibility with HMS AppGallery and robust performance.</li>
+          <li>Collaborated with teams to improve SDK functionality and support developers integrating HMS features.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="job-meta mono">
+        May 2018 — Jun 2020<br>
+        <span class="place">Izmir, Turkey</span>
+      </div>
+      <div>
+        <h3>IoT &amp; Android Engineer <span class="at">at</span> <a href="https://www.vestel.com.tr/en" target="_blank" rel="noreferrer">Vestel Electronics</a></h3>
+        <ul>
+          <li>Developed IoT protocols <strong>(MQTT, WebSocket, HTTP)</strong> for smart home apps like Evin Aklı and Veezy, enabling device control and automation.</li>
+          <li>Built real-time mobile interfaces for monitoring and controlling home appliances through cloud-connected services.</li>
+          <li>Optimized cloud IoT infrastructure using Firebase and <strong>AWS IoT</strong> for secure and scalable smart ecosystems.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="block" id="work">
+    <div class="sec-head">
+      <h2>Selected work</h2>
+      <span class="note mono">Five projects</span>
+    </div>
+
+    <article class="project wide">
+      <div>
+        <h3><a href="https://tokvia.store" target="_blank" rel="noreferrer">Tokvia</a></h3>
+        <p>An AI API service I designed, built, and operate myself. Developers reach several large language models through a single API key, with unified billing, per-key usage tracking, and instant balance top-ups. It runs in production at tokvia.store and serves real, paying users — I handle everything from the gateway to the payment flow.</p>
+        <p class="plinks"><a href="https://tokvia.store" target="_blank" rel="noreferrer">tokvia.store</a></p>
+        <p class="tech mono"><b>Stack</b> &nbsp;AI APIs · LLM Gateway · SaaS · Docker</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://apkpure.com/zuubine-online-market/com.marki.zuubine_app" target="_blank" rel="noreferrer">Zuubine Online Market</a></h3>
+        <p>A cross-platform market app built with Flutter 1.22 for Android and iOS, backed by a custom Express.js (TypeScript) and MongoDB backend. Payments run through Stripe, Apple Pay, and Google Pay, including in-app purchases.</p>
+        <p class="plinks"><a href="https://apkpure.com/zuubine-online-market/com.marki.zuubine_app" target="_blank" rel="noreferrer">Android store listing</a></p>
+        <p class="tech mono"><b>Stack</b> &nbsp;Flutter · Express.js · TypeScript · MongoDB · Stripe</p>
+      </div>
+      <figure>
+        <img src="assets/zuubine.png" alt="Zuubine Online Market screenshot">
+        <figcaption class="mono">Zuubine — market app</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://vestelinternational.com/" target="_blank" rel="noreferrer">Vestel Smart Life</a></h3>
+        <p>Android app for controlling Vestel smart devices over BLE and Wi-Fi. I implemented device pairing, real-time communication, and SDK integration for appliances, using MVVM architecture with dependency injection.</p>
+        <p class="plinks"><a href="https://play.google.com/store/apps/details?id=com.smarthome.core.main&amp;hl=en_US" target="_blank" rel="noreferrer">Google Play</a> · <a href="https://vestelinternational.com/" target="_blank" rel="noreferrer">vestelinternational.com</a></p>
+        <p class="tech mono"><b>Stack</b> &nbsp;Java · Kotlin · MVVM · IoT · AWS</p>
+      </div>
+      <figure>
+        <img src="assets/vestel.png" alt="Vestel Smart Life screenshot">
+        <figcaption class="mono">Vestel Smart Life</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://www.huawei.com/en/" target="_blank" rel="noreferrer">Huawei Mobile Services</a></h3>
+        <p>Core Android features integrated with Huawei Mobile Services (HMS): in-app services, push notifications, and account authentication, built with MVVM and Retrofit. I also built Flutter demo applications showcasing HMS capabilities — a Huawei Map app and integrations for location, ads, and analytics.</p>
+        <p class="plinks"><a href="https://appgallery.huawei.com/" target="_blank" rel="noreferrer">AppGallery</a> · <a href="https://www.huawei.com/en/" target="_blank" rel="noreferrer">huawei.com</a></p>
+        <p class="tech mono"><b>Stack</b> &nbsp;Java · Flutter · HMS · Retrofit · MVVM</p>
+      </div>
+      <figure>
+        <img src="assets/huawei.png" alt="Huawei Mobile Services screenshot">
+        <figcaption class="mono">HMS demo applications</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://www.yapikredi.com.tr/en/" target="_blank" rel="noreferrer">YapıKredi Bank</a></h3>
+        <p>Features for the Credit section of YapıKredi’s mobile banking app, on both Android and iOS: loan application flows, data validation, and backend service integration. MVC architecture with modular design and dependency injection.</p>
+        <p class="plinks"><a href="https://apps.apple.com/us/app/yap%C4%B1-kredi-mobile/id458627086" target="_blank" rel="noreferrer">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.ykb.android&amp;hl=en" target="_blank" rel="noreferrer">Google Play</a> · <a href="https://www.yapikredi.com.tr/en/" target="_blank" rel="noreferrer">yapikredi.com.tr</a></p>
+        <p class="tech mono"><b>Stack</b> &nbsp;Java · Spring · Kotlin · MVC · Firebase</p>
+      </div>
+      <figure>
+        <img src="assets/yapikredi.png" alt="YapıKredi Bank screenshot">
+        <figcaption class="mono">YapıKredi Mobile — credit flows</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <section class="block contact-block" id="contact">
+    <div class="sec-head">
+      <h2>Contact</h2>
+      <span class="note mono">No form — email only</span>
+    </div>
+    <a class="big-mail" href="mailto:markiyurtdas@gmail.com">markiyurtdas@gmail.com</a>
+    <p>I’m open to new opportunities, and to shorter conversations too. If you have a project in mind or a question about something above, write to the address above — I read everything and get back as soon as I can.</p>
+    <div class="contact-links">
+      <a href="assets/ikramYurtdasResume.pdf" target="_blank" rel="noreferrer">Resume (PDF)</a>
+      <a href="https://github.com/markiyurtdas" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/markiyurtdas" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mono">© Ikram Yurtdas</span>
+    <span class="mono"><a href="mailto:markiyurtdas@gmail.com">markiyurtdas@gmail.com</a></span>
+    <span class="mono">Design lineage: <a href="https://github.com/bchiang7/v4" target="_blank" rel="noreferrer">bchiang7/v4</a> (MIT)</span>
+  </footer>
+
+</div>
+</body>
+</html>
